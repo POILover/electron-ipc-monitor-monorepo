@@ -1,0 +1,12 @@
+node_modules
+test
+dist
+dist_*
+out
+.DS_Store
+.eslintcache
+*.log*
+package-lock.json
+electron.vite.config.*.mjs
+.npmrc
+.pnpmrc

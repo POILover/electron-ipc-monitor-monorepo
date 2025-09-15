@@ -1,0 +1,42 @@
+# electron-ipc-monitor
+
+`electron-ipc-monitor` is an IPC monitoring and visualization tool designed for Electron applications. It intercepts and displays `ipcMain.handle` calls, similar to the Network panel in browser DevTools, helping developers debug and analyze communication between the main and renderer processes.
+
+![示例](https://raw.githubusercontent.com/POILover/electron-ipc-monitor-monorepo/master/docs/imgs/monitor.gif)
+
+## Installation
+
+```sh
+npm install electron-ipc-monitor --save-dev
+```
+
+
+## Usage
+
+Use it in the main process entry:
+
+### ESModule
+```js
+import { useIpcMonitor } from 'electron-ipc-monitor'
+ipcMain.handle = useIpcMonitor()
+```
+
+### CommonJS
+```js
+const { useIpcMonitor } = require('electron-ipc-monitor')
+ipcMain.handle = useIpcMonitor()
+```
+
+After the Electron app is running, press the following shortcut to open the IPC monitor window:
+
+- Windows: `Ctrl + Shift + M`
+- macOS: `Command + Shift + M`
+
+
+## More Information
+
+For detailed usage and development docs, visit: [electron-ipc-monitor-monorepo repository](https://github.com/POILover/electron-ipc-monitor-monorepo)
+
+## License
+
+MIT
