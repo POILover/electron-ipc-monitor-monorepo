@@ -93,8 +93,9 @@ class IpcMonitor {
     const language = this.options.language
     const query = `?lang=${language}`
     if (process.env.MONITOR_UI_DEV_URL) {
+      const windowUrl = this.options.url || `${process.env.MONITOR_UI_DEV_URL}`;
       console.log(`Loading monitor UI from: ${process.env.MONITOR_UI_DEV_URL}`)
-      monitorWindow.loadURL(`${process.env.MONITOR_UI_DEV_URL}${query}`)
+      monitorWindow.loadURL(windowUrl)
     } else {
       /* 
         npm package directory structure
@@ -116,7 +117,8 @@ class IpcMonitor {
       */
       const moduleRoot = path.dirname(require.resolve('electron-ipc-monitor')) // module root is based on exports option of package.json
       const uiDistPath = path.resolve(moduleRoot, '../ui/index.html') // __dirname has undefined behavior in electron context
-      monitorWindow.loadURL(`file://${uiDistPath}${query}`).catch((err) => {
+      const windowUrl = this.options.url || `file://${uiDistPath}${query}`;
+      monitorWindow.loadURL(windowUrl).catch((err) => {
         console.error('Failed to load monitor UI:', err)
       })
     }

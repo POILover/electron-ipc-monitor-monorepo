@@ -11,9 +11,14 @@ export interface IpcMonitorData {
 export interface MonitorOptions {
   shortcut?: Electron.Accelerator
   language?: 'zh' | 'en'
+  url?: string
 }
 
-export type MonitorOptionsResolved = Required<MonitorOptions>
+export type MonitorOptionsResolved = {
+  shortcut: Electron.Accelerator
+  language: 'zh' | 'en'
+  url?: string
+}
 
 export interface MonitorWindow {
   id: number

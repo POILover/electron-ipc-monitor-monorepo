@@ -3,8 +3,19 @@ import { electronApp, optimizer } from '@electron-toolkit/utils'
 import { generateRandomIpc } from './utils/random-ipc'
 import { createWindow } from './utils/create-window'
 import { useIpcMonitor } from 'electron-ipc-monitor'
+
+// use default monitor window
 ipcMain.handle = useIpcMonitor()
-// 使用监控的IPC处理器替代原生的ipcMain.handle
+
+// test custom dev monitor window
+// const devMonitorWindowUrl = `${process.env['ELECTRON_RENDERER_URL']}/monitor.html`;
+// ipcMain.handle = useIpcMonitor({url: devMonitorWindowUrl})
+
+// test custom prod monitor window
+// import path from 'path'
+// const prodMonitorWindowUrl = path.join(__dirname, '../renderer/monitor.html');
+// ipcMain.handle = useIpcMonitor({url: prodMonitorWindowUrl})
+
 generateRandomIpc()
 
 // This method will be called when Electron has finished
